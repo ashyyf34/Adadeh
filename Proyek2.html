@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kumpulan proyek Informatika saya.">
+  <title>Proyek Informatika Saya</title>
+  <style>
+    /* CSS - HALAMAN PROYEK INFORMATIKA (TEMA TEAM FORTRESS 2) */
+    :root {
+      --red: #b8383b;
+      --red-dark: #7d2224;
+      --blu: #5b7a8c;
+      --blu-dark: #2f4b66;
+      --paper: #d9ceb2;      /* kertas krem ala poster TF2 */
+      --paper-dark: #c4b896;
+      --ink: #2b2723;        /* coklat gelap UI TF2 */
+      --ink-soft: #5a5040;
+      --orange: #cf7336;
+      --gold: #f0c04a;
+      --heading-font: Impact, "Arial Narrow Bold", "Haettenschweiler", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: "Trebuchet MS", Verdana, Arial, sans-serif;
+      background:
+        repeating-linear-gradient(45deg, rgba(0,0,0,.025) 0 6px, transparent 6px 12px),
+        var(--paper);
+      color: var(--ink); line-height: 1.6;
+    }
+
+    /* HEADER: RED vs BLU */
+    .site-header {
+      background: linear-gradient(100deg, var(--red) 0%, var(--red-dark) 45%, var(--blu-dark) 55%, var(--blu) 100%);
+      color: #fff; padding: 0 7%;
+      border-bottom: 6px solid var(--ink);
+      box-shadow: 0 4px 0 var(--orange);
+    }
+    .navbar {
+      max-width: 1100px; margin: auto; min-height: 72px;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    .brand {
+      color: #fff; text-decoration: none; font-family: var(--heading-font);
+      font-size: 22px; letter-spacing: 2px; text-transform: uppercase;
+      text-shadow: 2px 2px 0 rgba(0,0,0,.6);
+    }
+    .back-link { color: var(--gold); text-decoration: none; font-size: 14px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+    .back-link:hover, .footer a:hover { text-decoration: underline; }
+
+    .hero { max-width: 850px; margin: auto; text-align: center; padding: 65px 15px 75px; }
+    .eyebrow {
+      display: inline-block; color: var(--ink); background: var(--gold);
+      font-size: 12px; font-weight: bold; letter-spacing: 3px; margin-bottom: 14px;
+      padding: 4px 12px; border: 2px solid var(--ink); transform: rotate(-2deg);
+    }
+    .hero h1 {
+      margin: 0 0 14px; font-family: var(--heading-font); text-transform: uppercase;
+      font-size: clamp(34px, 6vw, 58px); line-height: 1.1; letter-spacing: 2px;
+      text-shadow: 3px 3px 0 var(--ink), 5px 5px 0 rgba(0,0,0,.3);
+    }
+    .hero p { max-width: 650px; margin: auto; color: #f5ecd5; font-size: 16px; text-shadow: 1px 1px 0 rgba(0,0,0,.5); }
+
+    .container { width: min(1100px, 90%); margin: 0 auto; }
+    .intro { text-align: center; padding: 48px 10px 28px; }
+    .intro h2 {
+      margin: 0 0 8px; color: var(--ink); font-family: var(--heading-font);
+      text-transform: uppercase; letter-spacing: 2px; font-size: 32px;
+    }
+    .intro h2::after {
+      content: ""; display: block; width: 90px; height: 5px; margin: 10px auto 0;
+      background: linear-gradient(90deg, var(--red) 50%, var(--blu) 50%);
+    }
+    .intro p { max-width: 650px; margin: auto; color: var(--ink-soft); }
+
+    /* KARTU PROYEK: gaya kartu loadout/poster */
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 15px 0 45px; }
+    .project-card {
+      background: #efe6cc; border: 3px solid var(--ink); border-radius: 6px; overflow: hidden;
+      box-shadow: 6px 6px 0 var(--ink);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .project-card:nth-child(odd) { border-top: 8px solid var(--red); }
+    .project-card:nth-child(even) { border-top: 8px solid var(--blu); }
+    .project-card:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--orange); }
+    .project-visual { min-height: 145px; display: flex; justify-content: center; align-items: center; border-bottom: 3px solid var(--ink); }
+    .project-visual span { font-size: 55px; filter: drop-shadow(3px 3px 0 rgba(0,0,0,.35)); }
+
+    .visual-blue { background: #8aa7b8; }
+    .visual-green { background: #8f9a5b; }
+    .visual-purple { background: #7b6a86; }
+    .visual-orange { background: #cf7336; }
+    .visual-pink { background: #c98a86; }
+    .visual-teal { background: #5f8f8b; }
+    .visual-yellow { background: #e0b84a; }
+    .visual-slate { background: #6f6a60; }
+
+    .project-content { padding: 21px; }
+    .category {
+      display: inline-block; color: #fff; background: var(--red-dark);
+      font-size: 11px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 2px 8px;
+    }
+    .project-card:nth-child(even) .category { background: var(--blu-dark); }
+    .project-content h3 { margin: 9px 0 7px; color: var(--ink); font-family: var(--heading-font); font-size: 24px; letter-spacing: 1px; text-transform: uppercase; font-weight: normal; }
+    .project-content p { color: var(--ink-soft); font-size: 14px; margin: 0 0 15px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+    .tags span {
+      background: var(--ink); color: var(--gold); padding: 4px 10px; border-radius: 3px;
+      font-size: 11px; font-weight: bold; letter-spacing: .5px; text-transform: uppercase;
+    }
+    .project-link {
+      display: inline-block; color: #fff; background: var(--orange);
+      border: 2px solid var(--ink); padding: 6px 14px; border-radius: 3px;
+      font-size: 13px; font-weight: bold; text-decoration: none; text-transform: uppercase; letter-spacing: 1px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .project-link:hover { background: var(--red); transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
+
+    .note {
+      background: var(--ink); color: var(--paper); border: 3px solid var(--orange);
+      border-radius: 6px; padding: 28px; text-align: center; margin: 5px 0 45px;
+      box-shadow: 6px 6px 0 rgba(0,0,0,.35);
+    }
+    .note h2 { margin: 0 0 8px; color: var(--gold); font-family: var(--heading-font); font-weight: normal; letter-spacing: 2px; text-transform: uppercase; }
+    .note p { color: #e8dfc4; margin: 0; }
+
+    .footer {
+      background: var(--ink); color: var(--paper-dark); text-align: center;
+      padding: 25px 15px; font-size: 13px; border-top: 6px solid var(--red);
+      box-shadow: inset 0 -6px 0 var(--blu);
+    }
+    .footer p { margin: 0 0 7px; }
+    .footer a { color: var(--gold); text-decoration: none; }
+
+    @media (max-width: 650px) {
+      .site-header { padding: 0 5%; }
+      .navbar { min-height: 65px; }
+      .brand { font-size: 17px; }
+      .back-link { font-size: 12px; }
+      .hero { padding: 48px 5px 55px; }
+      .hero p { font-size: 14px; }
+      .container { width: 92%; }
+      .project-grid { grid-template-columns: 1fr; gap: 20px; }
+      .project-visual { min-height: 125px; }
+      .intro { padding-top: 35px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar">
+      <a class="brand" href="index.html">Portofolio Saya</a>
+      <a class="back-link" href="index.html">← Kembali ke Portofolio</a>
+    </nav>
+    <div class="hero">
+      <span class="eyebrow">PORTOFOLIO PELAJAR</span>
+      <h1>Karya Sastra Saya</h1>
+      <p>Beberapa karya sastra saya</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h2>Karya</h2>
+    </section>
+
+      <article class="project-card">
+        <div class="project-visual visual-purple"><span>🇬🇧</span></div>
+        <div class="project-content">
+        <h3>You're One Of A Kind</h3>
+          <p>Puisi</p>
+          <a class="project-link" href="Salinan you're one of a kind.docx">Lihat Karya ↗</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-visual visual-orange"><span>🇬🇧</span></div>
+        <div class="project-content">
+          <h3>She's a lady</h3>
+          <p>Puisi</p>
+          <a class="project-link" href="Salinan She's a lady.docx">Lihat hasil proyek ↗</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-visual visual-pink"><span>🇬🇧</span></div>
+        <div class="project-content">
+          <h3>And So And So</h3>
+          <p>Lirik Lagu</p>
+          <a class="project-link" href="Salinan and so and so.docx">Lihat hasil proyek ↗</a>
+        </div>
+      </article>
+
+  <footer class="footer">
+    <p>© 2026 Nama Kamu · Dibuat dengan HTML dan CSS</p>
+    <a href="index.html">Kembali ke halaman utama ↑</a>
+  </footer>
+</body>
+</html>
